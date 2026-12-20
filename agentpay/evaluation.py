@@ -13,6 +13,7 @@ class StrategyMetrics:
     p95_successful_jobs: float
     mean_remaining_budget_cents: float
     mean_remaining_time: float
+    early_termination_rate: float
 
 
 @dataclass
@@ -32,6 +33,7 @@ def calculate_metrics(
 ) -> StrategyMetrics:
     successful_jobs = [x.successful_jobs for x in results]
     q20 = statistics.quantiles(successful_jobs, n=20)
+    early_terminations = sum(1 for x in results if x.time_remaining > 0)
     return StrategyMetrics(
         mean_successful_jobs=statistics.mean(successful_jobs),
         std_successful_jobs=statistics.stdev(
@@ -41,6 +43,7 @@ def calculate_metrics(
         p95_successful_jobs=q20[18],
         mean_remaining_budget_cents=statistics.mean([x.budget_cents for x in results]),
         mean_remaining_time=statistics.mean([x.time_remaining for x in results]),
+        early_termination_rate=early_terminations / len(results),
     )
 
 

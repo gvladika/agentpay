@@ -1,0 +1,53 @@
+{
+  "num_simulations": 10000,
+  "strategies": {
+    "always_a": {
+      "mean_successful_jobs": 59.917,
+      "std_successful_jobs": 4.890920476792792,
+      "p05_successful_jobs": 52.0,
+      "p95_successful_jobs": 68.0,
+      "mean_remaining_budget_cents": 4008.3,
+      "mean_remaining_time": 0,
+      "early_termination_rate": 0.0
+    },
+    "always_b": {
+      "mean_successful_jobs": 66,
+      "std_successful_jobs": 0.0,
+      "p05_successful_jobs": 66.0,
+      "p95_successful_jobs": 66.0,
+      "mean_remaining_budget_cents": 100,
+      "mean_remaining_time": 30.5181,
+      "early_termination_rate": 1.0
+    },
+    "static_allocation": {
+      "mean_successful_jobs": 75.6344,
+      "std_successful_jobs": 2.624695323757456,
+      "p05_successful_jobs": 70.0,
+      "p95_successful_jobs": 79.0,
+      "mean_remaining_budget_cents": 212.925,
+      "mean_remaining_time": 1.1836,
+      "early_termination_rate": 0.4543
+    },
+    "dynamic_allocation": {
+      "mean_successful_jobs": 76.6019,
+      "std_successful_jobs": 2.084766417395846,
+      "p05_successful_jobs": 73.0,
+      "p95_successful_jobs": 80.0,
+      "mean_remaining_budget_cents": 39.535,
+      "mean_remaining_time": 0.5164,
+      "early_termination_rate": 0.5164
+    }
+  },
+  "comparisons": {
+    "dynamic_vs_static": {
+      "mean_difference": 0.9675,
+      "std_difference": 1.2556278947765593,
+      "standard_error": 0.012556278947765594,
+      "ci_lower": 0.9428896932623795,
+      "ci_upper": 0.9921103067376206,
+      "win_rate": 0.5789,
+      "tie_rate": 0.3777,
+      "loss_rate": 0.0434
+    }
+  }
+}
