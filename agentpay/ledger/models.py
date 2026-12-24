@@ -15,7 +15,7 @@ class Direction(Enum):
     CREDIT = "credit"
 
 
-@dataclass
+@dataclass(frozen=True)
 class Account:
     id: str
     account_type: AccountType
